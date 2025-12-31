@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "415874758097",
+    "project_id": "expense-tracker-9f65d",
+    "storage_bucket": "expense-tracker-9f65d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415874758097:android:102269e03b6f0469ab5cf0",
+        "android_client_info": {
+          "package_name": "com.example.expense_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQiK1loNVtrbXNuwF61Uqd3WZWAQhPcHw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
