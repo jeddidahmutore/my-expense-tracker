@@ -13,9 +13,15 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase with default options for the current platform.
-  await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform
-  );
+  // If initialisation fails (for example on a platform with no Firebase
+  // options), the app still starts and shows the login screen.
+  try {
+    await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform
+    );
+  } catch (e) {
+    debugPrint('Firebase initialisation skipped: $e');
+  }
 
   // Run the Flutter application.
   runApp(const MyApp());
@@ -61,7 +67,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
-    if (FirebaseAuth.instance.currentUser != null) {
+    if (Firebase.apps.isNotEmpty && FirebaseAuth.instance.currentUser != null) {
       // If a user is signed in, navigate to the Nav screen.
       return Nav();
     } else {
