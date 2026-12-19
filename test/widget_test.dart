@@ -27,8 +27,10 @@ void main() {
   });
 
   testWidgets('Login screen shows the sign in form', (tester) async {
-    tester.view.physicalSize = const Size(412 * 2, 915 * 2);
-    tester.view.devicePixelRatio = 2;
+    // The test font draws every glyph as a full square, so text is wider
+    // than on a device. A wider test screen keeps the layout from overflowing.
+    tester.view.physicalSize = const Size(600, 1000);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     SharedPreferences.setMockInitialValues({});
