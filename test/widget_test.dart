@@ -2,6 +2,7 @@ import 'package:expense_tracker/screens/login.dart';
 import 'package:expense_tracker/theming/theme_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -30,7 +31,14 @@ void main() {
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const MaterialApp(home: LoginScreen()));
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ThemeNotifier>(
+        create: (_) => ThemeNotifier(),
+        child: const MaterialApp(home: LoginScreen()),
+      ),
+    );
+    await tester.pump();
 
     expect(find.text('Log In'), findsWidgets);
     expect(find.text('Sign Up'), findsOneWidget);
